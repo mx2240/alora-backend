@@ -110,30 +110,56 @@
 
 
 
+// const jwt = require("jsonwebtoken");
+
+// const SECRET = process.env.JWT_SECRET || "alora_secret_key";
+
+// module.exports = (req, res, next) => {
+//     try {
+//         const header = req.headers.authorization;
+
+//         if (!header) {
+//             return res.status(401).json({ error: "No token provided" });
+//         }
+
+//         const token = header.split(" ")[1];
+
+//         const decoded = jwt.verify(token, SECRET);
+
+//         req.user = decoded;
+
+//         next();
+
+//     } catch (err) {
+//         return res.status(401).json({
+//             error: "Unauthorized",
+//             message: err.message
+//         });
+//     }
+// };
+
+
+
 const jwt = require("jsonwebtoken");
 
-const SECRET = process.env.JWT_SECRET || "alora_secret_key";
+const SECRET = process.env.JWT_SECRET;
 
 module.exports = (req, res, next) => {
     try {
-        const header = req.headers.authorization;
+        const authHeader = req.headers.authorization;
 
-        if (!header) {
-            return res.status(401).json({ error: "No token provided" });
+        if (!authHeader) {
+            return res.status(401).json({ error: "No token" });
         }
 
-        const token = header.split(" ")[1];
+        const token = authHeader.split(" ")[1];
 
         const decoded = jwt.verify(token, SECRET);
 
         req.user = decoded;
-
         next();
 
     } catch (err) {
-        return res.status(401).json({
-            error: "Unauthorized",
-            message: err.message
-        });
+        return res.status(401).json({ error: "Invalid token" });
     }
 };
