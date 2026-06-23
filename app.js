@@ -40,80 +40,80 @@
 // module.exports = app;
 
 
-// const express = require("express");
-// const cors = require("cors");
-// const helmet = require("helmet");
-// const morgan = require("morgan");
-
-
-// const houseRoutes = require("./routes/house.routes");
-// const authRoutes = require("./routes/auth.routes");
-// const deviceRoutes = require("./routes/device.routes");
-// const sensorRoutes = require("./routes/sensor.routes")
-
-// const app = express();
-
-// app.use(helmet());
-
-// app.use(cors({
-//     origin: "*"
-// }));
-
-// app.use(express.json());
-
-// app.use(express.urlencoded({
-//     extended: true
-// }));
-
-// app.use(morgan("dev"));
-
-// app.get("/", (req, res) => {
-//     res.json({
-//         name: "Alora Backend",
-//         version: "2.0.0",
-//         status: "running"
-//     });
-// });
-
-// app.get("/health", (req, res) => {
-//     res.json({
-//         status: "OK",
-//         timestamp: Date.now()
-//     });
-// });
-
-
-// // Routes
-// app.use("/api/house", houseRoutes);
-// app.use("/api/auth", authRoutes);
-// app.use("/api/device", deviceRoutes);
-// app.use("/api/sensor", sensorRoutes);
-
-// module.exports = app;
-
-
-
-
-
-
 const express = require("express");
 const cors = require("cors");
+const helmet = require("helmet");
+const morgan = require("morgan");
 
+
+const houseRoutes = require("./routes/house.routes");
 const authRoutes = require("./routes/auth.routes");
 const deviceRoutes = require("./routes/device.routes");
-const sensorRoutes = require("./routes/sensor.routes");
+const sensorRoutes = require("./routes/sensor.routes")
 
 const app = express();
 
-app.use(cors());
+app.use(helmet());
+
+app.use(cors({
+    origin: "*"
+}));
+
 app.use(express.json());
 
+app.use(express.urlencoded({
+    extended: true
+}));
+
+app.use(morgan("dev"));
+
+app.get("/", (req, res) => {
+    res.json({
+        name: "Alora Backend",
+        version: "2.0.0",
+        status: "running"
+    });
+});
+
+app.get("/health", (req, res) => {
+    res.json({
+        status: "OK",
+        timestamp: Date.now()
+    });
+});
+
+
+// Routes
+app.use("/api/house", houseRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/device", deviceRoutes);
 app.use("/api/sensor", sensorRoutes);
 
-app.get("/", (req, res) => {
-    res.send("ALORA V2 BACKEND RUNNING");
-});
-
 module.exports = app;
+
+
+
+
+
+
+// const express = require("express");
+// const cors = require("cors");
+
+// const authRoutes = require("./routes/auth.routes");
+// const deviceRoutes = require("./routes/device.routes");
+// const sensorRoutes = require("./routes/sensor.routes");
+
+// const app = express();
+
+// app.use(cors());
+// app.use(express.json());
+
+// app.use("/api/auth", authRoutes);
+// app.use("/api/device", deviceRoutes);
+// app.use("/api/sensor", sensorRoutes);
+
+// app.get("/", (req, res) => {
+//     res.send("ALORA V2 BACKEND RUNNING");
+// });
+
+// module.exports = app;

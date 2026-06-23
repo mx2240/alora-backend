@@ -19,7 +19,7 @@
 const admin = require("firebase-admin");
 const path = require("path");
 
-const serviceAccount = require(path.resolve("../serviceAccountKey.json"));
+const serviceAccount = require(path.resolve("./serviceAccountKey.json"));
 
 admin.initializeApp({
     credential: admin.credential.cert(serviceAccount),
